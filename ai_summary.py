@@ -678,6 +678,35 @@ def generate_ai_summary_report(config, papers, client, now, sleep_fn=time.sleep)
     }
 
 
+def archive_path(generated_at):
+    stamp = parse_timestamp(generated_at)
+    if stamp is None:
+        raise ValueError("Invalid report timestamp")
+    return os.path.join("history", stamp.astimezone(datetime.timezone.utc).strftime("%Y-%m-%d_%H-%M-%S") + ".html").replace(os.sep, "/")
+
+
+def write_history_index():
+    os.makedirs("history", exist_ok=True)
+    reports = sorted(
+        (name for name in os.listdir("history") if re.fullmatch(r"\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}\.html", name)),
+        reverse=True,
+    )
+    links = "\n".join(
+        f'<li><a href="{html.escape(name)}">{html.escape(name[:-5].replace("_", " ", 1))} UTC</a></li>'
+        for name in reports
+    )
+    document = (
+        '<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<title>论文总结历史</title><style>body{font-family:system-ui,sans-serif;max-width:760px;'
+        'margin:40px auto;padding:0 20px;line-height:1.8}a{color:#0f766e}</style>'
+        '<h1>论文总结历史</h1><p><a href="../ai_summary.html">查看最新一期</a></p><ul>'
+        + links + '</ul></html>'
+    )
+    with open("history/index.html", "w", encoding="utf-8") as handle:
+        handle.write(document)
+
+
 def write_ai_html(report):
     document = "\n".join(
         [
@@ -695,37 +724,59 @@ def write_ai_html(report):
             "",
         ]
     )
+    os.makedirs("history", exist_ok=True)
+    with open(archive_path(report["generated_at"]), "w", encoding="utf-8") as handle:
+        handle.write(document)
     with open(OUTPUT_HTML_FILE, "w", encoding="utf-8") as handle:
         handle.write(document)
+    write_history_index()
 
 
 def write_ai_feed(report):
     pub_date = to_rfc822(parse_timestamp(report["generated_at"]))
-    html_url = get_public_file_url(OUTPUT_HTML_FILE)
-    xml = "".join(
-        [
-            '<?xml version="1.0" encoding="UTF-8"?>',
-            '<rss version="2.0">',
-            "<channel>",
-            "<title>Paper Feed AI Summary</title>",
-            f"<link>{escape_xml(html_url)}</link>",
-            "<description>AI-generated literature digest for filtered papers</description>",
-            "<language>zh-CN</language>",
-            f"<lastBuildDate>{escape_xml(pub_date)}</lastBuildDate>",
-            "<item>",
-            f"<title>{escape_xml(report['title'])}</title>",
-            f"<link>{escape_xml(html_url)}</link>",
-            f"<description>{escape_xml(report['html'])}</description>",
-            f"<guid isPermaLink=\"false\">{escape_xml(report['id'])}</guid>",
-            f"<pubDate>{escape_xml(pub_date)}</pubDate>",
-            "</item>",
-            "</channel>",
-            "</rss>",
-        ]
-    )
+    previous_items = []
+    if os.path.exists(OUTPUT_FEED_FILE):
+        try:
+            previous_items = ElementTree.parse(OUTPUT_FEED_FILE).findall("./channel/item")
+        except ElementTree.ParseError:
+            print("Warning: could not parse old AI RSS; archived HTML is retained.")
 
-    with open(OUTPUT_FEED_FILE, "w", encoding="utf-8") as handle:
-        handle.write(xml)
+    rss = ElementTree.Element("rss", {"version": "2.0"})
+    channel = ElementTree.SubElement(rss, "channel")
+    for tag, value in (
+        ("title", "Paper Feed AI Summary"),
+        ("link", get_public_file_url(OUTPUT_HTML_FILE)),
+        ("description", "AI-generated literature digest for filtered papers"),
+        ("language", "zh-CN"),
+        ("lastBuildDate", pub_date),
+    ):
+        ElementTree.SubElement(channel, tag).text = value
+
+    item = ElementTree.SubElement(channel, "item")
+    for tag, value in (
+        ("title", report["title"]),
+        ("link", get_public_file_url(archive_path(report["generated_at"]))),
+        ("description", report["html"]),
+        ("guid", report["id"]),
+        ("pubDate", pub_date),
+    ):
+        field = ElementTree.SubElement(item, tag)
+        field.text = value
+        if tag == "guid":
+            field.set("isPermaLink", "false")
+
+    # Keep the newest 30 unique digests in RSS; all HTML archives remain on disk.
+    seen = {report["id"]}
+    for old_item in previous_items:
+        guid = old_item.findtext("guid")
+        if not guid or guid in seen:
+            continue
+        seen.add(guid)
+        channel.append(old_item)
+        if len(seen) >= 30:
+            break
+
+    ElementTree.ElementTree(rss).write(OUTPUT_FEED_FILE, encoding="utf-8", xml_declaration=True)
 
 
 def get_public_file_url(filename):
@@ -761,7 +812,31 @@ def to_rfc822(value):
     return date.astimezone(datetime.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S GMT")
 
 
+def migrate_legacy_summary():
+    # Preserve the previous single-page summary before any scheduled overwrite.
+    if not os.path.isfile(OUTPUT_FEED_FILE) or not os.path.isfile(OUTPUT_HTML_FILE):
+        return
+    tree = ElementTree.parse(OUTPUT_FEED_FILE)
+    items = tree.findall("./channel/item")
+    if len(items) != 1:
+        return
+    item = items[0]
+    link = item.find("link")
+    if link is None or not (link.text or "").endswith(OUTPUT_HTML_FILE) or "/history/" in (link.text or ""):
+        return
+    pub_date = parsedate_to_datetime(item.findtext("pubDate"))
+    archive = archive_path(pub_date.isoformat())
+    os.makedirs("history", exist_ok=True)
+    if not os.path.exists(archive):
+        with open(OUTPUT_HTML_FILE, "rb") as source, open(archive, "wb") as target:
+            target.write(source.read())
+    link.text = get_public_file_url(archive)
+    tree.write(OUTPUT_FEED_FILE, encoding="utf-8", xml_declaration=True)
+    write_history_index()
+
+
 def run_ai_summary(config=None, client=None, now=None, sleep_fn=time.sleep):
+    migrate_legacy_summary()
     config = config or load_ai_config()
     if config is None:
         return False
@@ -808,3 +883,4 @@ def run_ai_summary(config=None, client=None, now=None, sleep_fn=time.sleep):
 
 if __name__ == "__main__":
     run_ai_summary()
+
