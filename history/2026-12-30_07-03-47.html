@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Daily AI Literature Insights</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<div style="max-width: 880px; margin: 0 auto; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; color: #1f2937; background: #ffffff;">
+  <div style="padding: 22px 24px; border-radius: 16px; background: linear-gradient(135deg, #0f766e 0%, #155e75 100%); color: #ffffff;">
+    <h1 style="margin: 0 0 8px; font-size: 24px; line-height: 1.35; font-weight: 700;">Daily AI Literature Insights</h1>
+    <div style="font-size: 13px; line-height: 1.6; opacity: 0.94;">医学图像分割 · 动态推理 · 不确定性估计 · 医学智能体</div>
+    <div style="margin-top: 12px; font-size: 12px; line-height: 1.6; opacity: 0.9;">生成时间：2026-12-30 07:03 UTC</div>
+    <div style="margin-top: 10px;">
+      <span style="display: inline-block; margin: 0 6px 6px 0; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.16); font-size: 12px;">候选论文：100</span>
+      <span style="display: inline-block; margin: 0 6px 6px 0; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.16); font-size: 12px;">精选论文：18</span>
+    </div>
+  </div>
+
+  <div style="margin: 24px 0 12px; padding: 10px 14px; border-left: 5px solid #0d9488; border-radius: 8px; background: #f0fdfa;">
+    <h2 style="margin: 0; font-size: 17px; line-height: 1.4; color: #115e59;">01 · 医学图像分割</h2>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://arxiv.org/abs/2612.42442" style="color: #0f766e; text-decoration: none;">Natural Image and Video Foundation Models Become Strong and Scalable 3D Medical Segmenters</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">cs.CV updates on arXiv.org</span>
+      <span style="margin-left: 8px;">匹配方向：医学图像分割</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">本文提出<strong>SNIP</strong>这一轻量可扩展框架，直接复用冻结的自然图像/视频预训练基础模型编码器来完成三维医学图像分割，而无需大规模三维医学预训练与任务特定的端到端微调。在CT、MRI、CBCT等多种数据集与不同数据量条件下，该方法性能可比或优于强医学预训练基线，并在<strong>Touchstone</strong>基准上以平均DSC <strong>91.5%</strong>排名第一。其“冻结编码器+轻量适配”的设计对计算资源有限场景极具借鉴价值。</div>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://arxiv.org/abs/2612.43027" style="color: #0f766e; text-decoration: none;">Self-Training with Confidence-Filtered Pseudo-Labels for Domain-Adapted Breast MRI Lesion Segmentation</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">cs.CV updates on arXiv.org</span>
+      <span style="margin-left: 8px;">匹配方向：医学图像分割</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">面向乳腺DCE-MRI病灶分割的跨医院域适应问题，本文提出无需新增专家标注的<strong>置信度过滤自训练</strong>流程：先做强度校正、非刚性配准、体素间距统一与归一化等预处理，再用<strong>nnU-Net</strong>对未标注数据生成经概率阈值过滤的伪标签，微调三个模型并以<strong>mean-logit融合</strong>。预处理使高运动样本平均Dice提升<strong>43%</strong>，本地测试集自训练集成Dice达<strong>0.438</strong>（预训练模型为<strong>0.364</strong>），20例中18例病灶重叠改善。</div>
+  </div>
+
+  <div style="margin: 24px 0 12px; padding: 10px 14px; border-left: 5px solid #0d9488; border-radius: 8px; background: #f0fdfa;">
+    <h2 style="margin: 0; font-size: 17px; line-height: 1.4; color: #115e59;">02 · 医学图像分割模型的动态推理</h2>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://arxiv.org/abs/2607.15556" style="color: #0f766e; text-decoration: none;">When Can Test-Time Adaptation Help Zero-Shot CT Vision-Language Models?</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">cs.CV updates on arXiv.org</span>
+      <span style="margin-left: 8px;">匹配方向：医学图像分割模型的动态推理</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">本文研究零样本3D CT视觉语言模型在多标签分布偏移场景下的<strong>测试时自适应（TTA）</strong>适用条件，诊断分析表明TTA有效有前提：体积输入需要保留编码器的深度结构，并且基础表征必须能迁移到目标队列。作者提出<strong>CARVE</strong>方法，先估计样本特定的正标签基数，再优化<strong>top-k</strong>目标，并通过多视角无梯度打分筛选保留子集，以提高更新效率。实验显示，当基础模型已具备判别能力时，该方法在多标签、三分类与二分类CT任务上带来最一致的提升。</div>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15015100/v1?af=R" style="color: #0f766e; text-decoration: none;">Test-time training in molecular machine learning: insights from molecular property prediction</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">ChemRxiv</span>
+      <span style="margin-left: 8px;">匹配方向：医学图像分割模型的动态推理</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">该文系统研究<strong>测试时训练（TTT）</strong>在分子性质预测中的有效性，采用共享编码器联合训练主任务与辅助任务（如<strong>cLogP</strong>），再在推理阶段对单个样本做无标签的实例级自适应。结果显示在固定配置下九个端点中有五个MAE降低<strong>2.5%–11.0%</strong>，且增益与辅助任务和目标性质的相关性高度相关（Spearman ρ=<strong>0.85</strong>），多任务训练对照组表明收益主要来自测试时自适应本身。该消融实验设计（辅助任务相关性、分布偏移划分、适应步数、编码器容量）为医学分割模型的测试时动态适配提供了可复现的分析模板。</div>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://arxiv.org/abs/2512.02497" style="color: #0f766e; text-decoration: none;">A Large-Scale Benchmark for Source-Free Test-Time Adaptation in Medical Image Segmentation</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">cs.CV updates on arXiv.org</span>
+      <span style="margin-left: 8px;">匹配方向：医学图像分割模型的动态推理</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">MedSeg-TTA构建了覆盖MRI、CT、US、病理、皮肤镜、眼底与胸片七种模态的大规模<strong>测试时自适应</strong>基准，在统一预处理、骨干与测试协议下评测<strong>20种</strong>代表性方法，并按输入变换、特征对齐、输出正则与先验估计四类范式做系统跨模态比较。结果显示没有单一范式在所有条件下最优，强域偏移下重叠度收益与边界精度并不一致，错误选择自适应方法的代价可能超过其收益；该基准代码与数据公开，对动态推理中方法选择/调度策略设计有直接参考价值。</div>
+  </div>
+
+  <div style="margin: 24px 0 12px; padding: 10px 14px; border-left: 5px solid #0d9488; border-radius: 8px; background: #f0fdfa;">
+    <h2 style="margin: 0; font-size: 17px; line-height: 1.4; color: #115e59;">03 · 分割模型的不确定性估计</h2>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://arxiv.org/abs/2608.28665" style="color: #0f766e; text-decoration: none;">Understanding Temporal Semantic Stability in Open-Vocabulary UAV Perception through Metric 3D Fusion</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">cs.CV updates on arXiv.org</span>
+      <span style="margin-left: 8px;">匹配方向：分割模型的不确定性估计</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">本文关注开放词表分割模型在移动平台上跨时间观测时的语义不一致问题，提出借助度量3D融合将逐帧预测关联到持续存在的世界坐标，并构建体素级评估框架。该框架联合刻画最终语义一致性、<strong>语义信念漂移（SBD）</strong>、<strong>观测持续性（OP）</strong>以及由累积证据得到的语义不确定性。在<strong>UAVid-3D-Scenes</strong>上，实验发现聚合世界空间一致性可能高估时间稳定性，并且需要结合观测支持持久性来解释语义一致性。</div>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://arxiv.org/abs/2612.44665" style="color: #0f766e; text-decoration: none;">Calibrated uncertainty for the discovery of superionic solid electrolytes: a regime-routed cascade on a multimodal pretrained model</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">arXiv</span>
+      <span style="margin-left: 8px;">匹配方向：分割模型的不确定性估计</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">针对发现决策需要可用不确定性的问题，作者将多模态预训练模型与“区间路由级联”结合，输出经校准的离子电导率预测及其区间，并与单阶段基线、分位数森林在同等损失下对比。级联的精度与单阶段持平（R² <strong>0.61</strong> vs. <strong>0.62</strong>），但排序靠前样本上的90%区间宽度由<strong>3.5</strong>个数量级收窄至<strong>2.5</strong>且覆盖率≥<strong>96%</strong>，基于区间的发现闭环检索效率达随机筛选的<strong>2.1倍</strong>。其级联路由与区间校准机制对医学分割中的不确定性估计和动态推理路径选择具有直接借鉴价值。</div>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://arxiv.org/abs/2612.44859" style="color: #0f766e; text-decoration: none;">MedJev-U: Uncertainty Guided Jev Paradigm for Typed Visual Judgment in Medical Segmentation</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">cs.CV updates on arXiv.org</span>
+      <span style="margin-left: 8px;">匹配方向：分割模型的不确定性估计</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">MedJev-U在冻结<strong>MedSAM</strong>的候选掩码池上，以候选间预测分歧作为不确定性线索，通过分歧引导的成对精炼（有符号差异汇聚视觉特征）更新候选排序，并用共享质量头联合估计Dice值与达标概率（<strong>Noul</strong>）来决定是否接受所选掩码。在CT、超声、内镜与OCT四个数据集上，所选掩码Dice较MedSAM原生打分提升<strong>1.56–8.16</strong>个百分点，加入分歧描述符后各数据集达标AUROC提升、期望校准误差降低约<strong>11%–13%</strong>，并在匹配覆盖率下显著减少低于质量阈值掩码的接受比例。</div>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://arxiv.org/abs/2509.17153" style="color: #0f766e; text-decoration: none;">Flow-Induced Diagonal Gaussian Processes</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">cs.AI updates on arXiv.org</span>
+      <span style="margin-left: 8px;">匹配方向：分割模型的不确定性估计</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">本文提出<strong>FiD-GP</strong>，用紧凑的诱导权重矩阵把网络权重不确定性投影到低维子空间，结合归一化流先验与谱正则使诱导子空间对齐特征梯度几何，并给出单次前向投影用于分布外检测。在回归、分类、语义分割与OOD检测实验中，它将贝叶斯训练开销降低数个数量级、压缩约<strong>51%</strong>参数与<strong>75%</strong>模型体积，同时保持与现有最优方法相当的精度与不确定性估计质量，其单次前向不确定性投影思路可借用于分割模型的不确定性建模。</div>
+  </div>
+
+  <div style="margin: 24px 0 12px; padding: 10px 14px; border-left: 5px solid #0d9488; border-radius: 8px; background: #f0fdfa;">
+    <h2 style="margin: 0; font-size: 17px; line-height: 1.4; color: #115e59;">04 · 区域感知的自适应分割</h2>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://arxiv.org/abs/2612.42455" style="color: #0f766e; text-decoration: none;">CA-Seg: An attribute-based medical image segmentation framework for unified out-of-distribution medical image segmentation</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">cs.CV updates on arXiv.org</span>
+      <span style="margin-left: 8px;">匹配方向：区域感知的自适应分割</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">针对OOD医学分割数据变异大、标注昂贵的问题，<strong>CA-Seg</strong>用现成视觉语言模型把目标器官的形态学知识抽象为一组可理解的文本属性，并用这些属性条件化低层视觉模式学习（<strong>flow-matching</strong>或<strong>dice损失</strong>）以统一多种OOD子任务。适配阶段仅需目标类标签重新绑定属性即可获得良好跨域分割，显著降低数据与算力需求，且已开源代码，易于复现。</div>
+  </div>
+
+  <div style="margin: 24px 0 12px; padding: 10px 14px; border-left: 5px solid #0d9488; border-radius: 8px; background: #f0fdfa;">
+    <h2 style="margin: 0; font-size: 17px; line-height: 1.4; color: #115e59;">05 · 医学智能体与工具调用</h2>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://arxiv.org/abs/2612.45585" style="color: #0f766e; text-decoration: none;">From Segmentation to Downstream Tasks: Agentic 3D Segmentation, Refinement, and Application in 3D Slicer</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">cs.CV updates on arXiv.org</span>
+      <span style="margin-left: 8px;">匹配方向：医学智能体与工具调用</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">本文提出开源工具包<strong>SlicerAgentKit</strong>，将外部大语言模型智能体接入<strong>3D Slicer</strong>，并在统一流程中实现3D医学分割、后处理精修与下游任务自动化。该工具包提供四个互补工具：根据自由文本生成初始分割、去除断层碎片、裁剪多余区域和补全缺失解剖结构；扩展接口允许这些工具与现有影像功能组合成可复用的工作流。在<strong>Pediatric-CT-SEG</strong>上，先去除孤立区域再填充使平均Dice从<strong>76.18</strong>提升至<strong>78.59</strong>；在<strong>AortaSeg24</strong>上相对提升<strong>15.43%</strong>；四个智能体框架在80次运行中全部满足任务指标。</div>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15015106/v1?af=R" style="color: #0f766e; text-decoration: none;">Machine Learning Ready Database of Experimental X-ray Absorption Spectra</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">ChemRxiv</span>
+      <span style="margin-left: 8px;">匹配方向：医学智能体与工具调用</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">该工作针对X射线吸收谱(XAS)分析不适定、描述符不足且缺乏标准化协议的问题，构建了机器学习就绪的实验谱数据库，每个谱图都配有经理论谱验证的结构模型。作者把结构化指令、参考数据集与<strong>Larch</strong>、<strong>PyFitIt</strong>等Python库封装为LLM智能体可直接调用的“技能”，支持受控按钮式界面与开放推理两种模式，实现自主且可复现的光谱分析工作流。其将领域专家知识统一为可调用工具的范式可迁移至医学影像智能体的工具编排设计，但应用领域为化学谱学，需做领域适配。</div>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://arxiv.org/abs/2612.43635" style="color: #0f766e; text-decoration: none;">Escaping Exploitation by Enforcing Exploration in LLM Agents for Materials Discovery</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">arXiv</span>
+      <span style="margin-left: 8px;">匹配方向：医学智能体与工具调用</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">该研究考察LLM科学发现智能体在候选生成中“探索—利用”失衡的问题，以固态电解质搜索构建对照实验：分别施加<strong>Explore</strong>、<strong>Exploit</strong>与交替式指令，并比较三种前沿模型的行为。结果显示显式探索指令可跳出局部候选分布（11项大幅性能提升中9项来自探索，且8项此前被预测为不佳），而交替指令使探索所得候选的合格率由<strong>4–18%</strong>提升至<strong>34–43%</strong>。其可控指令调度与轮换策略可作为医学智能体中搜索/决策调度的可借鉴范式。</div>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://arxiv.org/abs/2612.44695" style="color: #0f766e; text-decoration: none;">K'iL'in: An Open Framework for Private AI Assistants</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">arXiv</span>
+      <span style="margin-left: 8px;">匹配方向：医学智能体与工具调用</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">论文提出可完全离线运行的开源私有AI助手框架<strong>K'iL'in</strong>，支持按需选择语言模型、定义项目类型并通过JSON配置与Python插件工具扩展专门能力。系统在答案中附带用户提供来源的引用，并以执行轨迹记录生成步骤，从而保障可追溯性与可复现性，文中以科学文献分析与代码分析两类项目作示范。其工具插件化配置和可审计执行链设计可为医学智能体与工具调用系统的工程实现提供参考。</div>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://arxiv.org/abs/2612.42641" style="color: #0f766e; text-decoration: none;">AgenticVCE: Explaining Black-Box Image Classifiers through Sequential Visual Counterfactual Explanations</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">cs.CV updates on arXiv.org</span>
+      <span style="margin-left: 8px;">匹配方向：医学智能体与工具调用</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;"><strong>AgenticVCE</strong>把视觉反事实解释建模为基于历史的决策过程，通过语义干预与分类分数反馈逐步筛选保留有效干预，构建由<strong>Planner</strong>、<strong>Executor</strong>、<strong>Verifier</strong>与代码化<strong>Controller</strong>组成的免训练智能体框架，实现黑盒解释与细粒度决策归因。在<strong>ImageNet</strong>、<strong>BDD100K</strong>及医学影像案例中验证，能够识别前沿多模态大模型分类器的潜在捷径；其免训练的分工式智能体编排范式可直接迁移到医学智能体工作流设计。</div>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15015142/v1?af=R" style="color: #0f766e; text-decoration: none;">Agent-Native Simulator Interfaces and Stateful Multi-Agent Coordination for Autonomous Construction of Industrial Process Flowsheets</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">ChemRxiv</span>
+      <span style="margin-left: 8px;">匹配方向：医学智能体与工具调用</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">针对流程模拟软件接口人机交互缓慢、失败反馈粗糙、收敛性难以验证的问题，该文在未修改的<strong>SimTech</strong>模拟器之上构建两层架构：<strong>Simulator Service层</strong>暴露非片上闪蒸、并行扫描与结构化求解器诊断等“智能体原生”工具接口，<strong>Agent层</strong>则以带护持的持久化Python执行结合有状态多智能体协调（1个拥有完整模拟器访问权的协调者+4个独立上下文的专家智能体，共享工程记录）来规划与校验。在8个公开DOE工业流程案例上，系统保留全部核心设备、收敛<strong>7/8</strong>流程、<strong>22/33</strong>个输出在筛选容差内匹配，但2个流程未通过单元级物理一致性检查。其“工具接口暴露诊断信息+协调者校验+单元级物理审计与人机仲裁”的设计，对医学智能体调用分割/推理工具并做结果可信度核查具有直接可借鉴的方法论价值。</div>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15014900/v1?af=R" style="color: #0f766e; text-decoration: none;">Martini, Shaken by Agentic AI - Automated End-to-End Parametrization across Chemical Space</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">ChemRxiv</span>
+      <span style="margin-left: 8px;">匹配方向：医学智能体与工具调用</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">提出<strong>Wallace</strong>智能体，用LLM端到端自动完成<strong>Martini 3</strong>粗粒化力场的分子参数化（映射、珠子类型分配、键合相互作用），解决该流程长期依赖专家瓶颈的问题。方法上以Martini专属规则与验证工具约束智能体行为，使其能处理力场尚未覆盖的新官能团，并优化到可在单台桌面工作站上用低比特量化LLM运行，显著降低算力开销。其“规则+验证工具闭环”与低成本量化部署思路，对医学智能体的工具调用与本地化部署有借鉴价值。</div>
+  </div>
+
+  <div style="margin: 0 0 14px; padding: 14px 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+    <div style="margin-bottom: 6px; font-size: 15px; font-weight: 700; line-height: 1.45;">
+      <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15014898/v1?af=R" style="color: #0f766e; text-decoration: none;">Agentic Optimization of Gas Chromatography Methods</a>
+    </div>
+    <div style="margin-bottom: 8px; font-size: 12px; line-height: 1.6; color: #6b7280;">
+      <span style="display: inline-block; padding: 2px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490;">ChemRxiv</span>
+      <span style="margin-left: 8px;">匹配方向：医学智能体与工具调用</span>
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.75; color: #374151; text-align: justify;">提出<strong>GC-Agent</strong>框架，让LLM智能体在极少人工指导下自主优化气相色谱方法，在两个分离任务上分别将分析时间缩短<strong>70%</strong>以上（小于16小时机器时间）并在48小时内达到色谱柱极限。关键设计是把智能体限制在预定义的实验计划内并对照硬件硬性限制做校验，从而安全地操作敏感仪器，同时依赖结果易于自动验证的特点形成闭环。该“受约束计划+硬限制检查+可验证反馈”的智能体架构，对医学影像智能体的工具调用安全性与调度策略具有直接借鉴意义。</div>
+  </div>
+
+  <div style="margin-top: 18px; padding-top: 12px; border-top: 1px solid #e5e7eb; text-align: center; font-size: 12px; line-height: 1.6; color: #9ca3af;">按研究方向重要性排序 · 聚焦创新性、可复现性与方法可借鉴性</div>
+</div>
+</body>
+</html>
