@@ -76,6 +76,7 @@ jobs:
         if [ -f ai_summary_feed.xml ]; then git add ai_summary_feed.xml; fi
         if [ -f ai_summary.html ]; then git add ai_summary.html; fi
         if [ -f ai_summary_state.json ]; then git add ai_summary_state.json; fi
+        if [ -d history ]; then git add history; fi
         if git diff --cached --quiet; then
           echo "No changes to commit"
         else
@@ -83,3 +84,37 @@ jobs:
           git -c rebase.autoStash=true pull --rebase origin ${{ github.ref_name }}
           git push origin HEAD:${{ github.ref_name }}
         fi
+
+    - name: Prepare static site
+      if: github.ref == 'refs/heads/main'
+      run: |
+        mkdir -p _site
+        for file in filtered_feed.xml ai_summary_feed.xml ai_summary.html; do
+          if [ -f "$file" ]; then cp "$file" _site/; fi
+        done
+        if [ -d history ]; then cp -R history _site/; fi
+        if [ -f _site/ai_summary.html ]; then
+          cp _site/ai_summary.html _site/index.html
+        fi
+
+    - name: Upload Pages artifact
+      if: github.ref == 'refs/heads/main'
+      uses: actions/upload-pages-artifact@v4
+      with:
+        path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
