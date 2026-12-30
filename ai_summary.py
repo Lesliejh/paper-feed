@@ -707,6 +707,45 @@ def write_history_index():
         handle.write(document)
 
 
+def with_summary_navigation(document, archived=False):
+    if 'id="paper-feed-navigation"' in document:
+        return document
+    latest = "../ai_summary.html" if archived else "ai_summary.html"
+    history = "index.html" if archived else "history/index.html"
+    navigation = (
+        '<nav id="paper-feed-navigation" aria-label="论文总结导航" '
+        'style="box-sizing:border-box;max-width:900px;margin:16px auto 0;'
+        'padding:0 20px;display:flex;flex-wrap:wrap;gap:10px;font-family:system-ui,sans-serif">'
+        f'<a href="{latest}" style="display:inline-block;padding:9px 14px;'
+        'background:#0f766e;color:#fff;border-radius:8px;text-decoration:none">最新总结</a>'
+        f'<a href="{history}" style="display:inline-block;padding:9px 14px;'
+        'border:1px solid #0f766e;color:#0f766e;background:#fff;'
+        'border-radius:8px;text-decoration:none">历史总结</a></nav>'
+    )
+    return re.sub(r"<body\b[^>]*>", lambda match: match.group(0) + "\n" + navigation,
+                  document, count=1, flags=re.IGNORECASE)
+
+
+def refresh_summary_navigation():
+    # Update existing reports as well as future reports, without calling the AI.
+    paths = [(OUTPUT_HTML_FILE, False)]
+    if os.path.isdir("history"):
+        paths.extend(
+            (os.path.join("history", name), True)
+            for name in os.listdir("history")
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}\.html", name)
+        )
+    for path, archived in paths:
+        if not os.path.isfile(path):
+            continue
+        with open(path, "r", encoding="utf-8") as handle:
+            document = handle.read()
+        updated = with_summary_navigation(document, archived)
+        if updated != document:
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(updated)
+
+
 def write_ai_html(report):
     document = "\n".join(
         [
@@ -726,9 +765,9 @@ def write_ai_html(report):
     )
     os.makedirs("history", exist_ok=True)
     with open(archive_path(report["generated_at"]), "w", encoding="utf-8") as handle:
-        handle.write(document)
+        handle.write(with_summary_navigation(document, archived=True))
     with open(OUTPUT_HTML_FILE, "w", encoding="utf-8") as handle:
-        handle.write(document)
+        handle.write(with_summary_navigation(document))
     write_history_index()
 
 
@@ -837,6 +876,7 @@ def migrate_legacy_summary():
 
 def run_ai_summary(config=None, client=None, now=None, sleep_fn=time.sleep):
     migrate_legacy_summary()
+    refresh_summary_navigation()
     config = config or load_ai_config()
     if config is None:
         return False
